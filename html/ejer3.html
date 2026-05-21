@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="../js/utilidad.js"></script>
+    <script src="../js/utilidad2.js"></script>
+    <script src="../js/utilidad3.js"></script>
+    <link rel="stylesheet" href="../css/estilos2.css">
+</head>
+<body>
+    <script>
+
+        var divEncabezado = crearDiv('divEncabezado', 'flexContainerTabular');
+
+        
+        var tabla = crearElemento('table');
+        var tr    = crearElemento('tr');
+
+        var opciones = ['Option 1', 'Option 2', 'Option 3', 'Option 4', 'Option 5'];
+        opciones.forEach(function(opcion) {
+            var enlace = crearEnlace('#', opcion);          
+            var td = crearCeldaConHijo('100px', enlace); 
+            tr.appendChild(td);
+        });
+
+        tabla.appendChild(tr);
+        divEncabezado.appendChild(tabla);
+        adicionarElementoABody(divEncabezado);
+
+
+        var divContenido = crearDiv('divContenido', 'flexContainerTabular'); 
+
+        var divIzquierdo = crearDiv('divIzquierdo');
+
+        var imgIzq = crearImagen('../recursos/mt.jpeg', '#', '450px'); 
+
+        var textos = [
+            'Lorem ipsum dolor sit amet consectetur adipisicing elit. Recusandae distinctio illum error nemo ipsam iste labore autem! Nostrum, necessitatibus! Corporis excepturi aperiam eos aliquam numquam perferendis, eum architecto cum error!',
+            'Lorem ipsum dolor sit amet consectetur adipisicing elit. Quae placeat dicta corporis nisi ullam autem libero vero. Deserunt, eligendi eveniet sunt alias veritatis ipsa quia quas, exercitationem dolores voluptas accusamus!',
+            'Lorem ipsum dolor sit amet consectetur adipisicing elit. Facilis officiis quae dolores esse, numquam sint tenetur minima commodi nam doloremque, vitae, ut fuga culpa error iusto. Ducimus placeat consectetur omnis?'
+        ];
+
+        agregarHijos(divIzquierdo, imgIzq);                  
+        textos.forEach(function(texto) {
+            divIzquierdo.appendChild(crearElementoTexto('p', texto));
+        });
+
+        var divCentro = crearDiv('divCentro');
+
+        var divCentroUno1 = crearDiv('divCentroUno', 'flexContainerTabular');
+        agregarHijos(divCentroUno1,
+            crearImagen('../recursos/mt.jpeg', '#', '200px', '160px'),
+            crearImagen('../recursos/cell.jpeg',  '#', '200px', '160px')
+        );
+
+        var divCentroDos = crearDiv('divCentroDos');
+        agregarHijos(divCentroDos,
+            crearImagen('../recursos/mt.jpeg', '#', '420px'),
+            crearElementoTexto('p', 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Molestiae, neque! Accusantium est pariatur dignissimos similique. Earum deserunt repellendus, quo animi nobis architecto dignissimos fugiat? Sunt praesentium nesciunt deleniti ullam amet!')
+        );
+
+        var divCentroUno2 = crearDiv('divCentroUno', 'flexContainerTabular');
+        agregarHijos(divCentroUno2,
+            crearImagen('../recursos/cell.jpeg', '09', '200px', '160px'),
+            crearImagen('../recursos/tab.jpeg', '09', '200px', '160px')
+        );
+
+        agregarHijos(divCentro, divCentroUno1, divCentroDos, divCentroUno2);
+
+        var divDerecho = crearDiv('divDerecho');
+
+        var imagenesD = [
+            { src: '../recursos/mt.jpeg', alt: '#'  },
+            { src: '../recursos/mt.jpeg', alt: '#'  },
+            { src: '../recursos/cell.jpeg',  alt: '#'  },
+            { src: '../recursos/mt.jpeg',  alt: ' #' },
+            { src: '../recursos/mt.jpeg',  alt: '#'  }
+        ];
+
+        imagenesD.forEach(function(im) {
+            divDerecho.appendChild(crearElementoImagen(im.src, im.alt));
+        });
+
+        agregarHijos(divContenido, divIzquierdo, divCentro, divDerecho);
+        adicionarElementoABody(divContenido);
+
+        adicionarElementoABody(crearEnlace('../index.html', 'Volver al Inicio')); 
+
+    
+    </script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+.divEncabezado {
+            height: 40px;
+            margin-top: 10px;
+            margin-bottom: 10px;
+            margin: 15px;
+            margin-left: 70px;
+        }
+
+        .divEncabezado>table {
+            font-size: large;
+        }
+
+        .divEncabezado>a {
+            width: 120px;
+        }
+
+        .divContenido {
+            margin: 5px;
+        }
+
+        .flexContainerTabular {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+        }
+
+        .divIzquierdo {
+            background: white;
+            padding: 20px;
+            width: 450px;
+            height: 720px;
+            margin: 40px;
+            border: 20px;
+        }
+
+        .divCentro {
+            width: 450px;
+            height: 720px;
+            margin: 40px;
+        }
+
+        .divCentroUno {
+            padding: 0px;
+            width: 100%px;
+            margin: 0%;
+        }
+
+        .divCentroUno>img {
+            margin: 10px;
+            margin-top: 0px;
+        }
+
+        .divCentroDos {
+            padding: 10px;
+            width: 400px;
+            margin: 0px;
+        }
+
+        .divDerecho {
+            width: 250px;
+            height: 720px;
+            margin: 40px;
+        }
+
+        .divDerecho>img {
+            width: 100%;
+            height: 135px;
+            margin-bottom: 15px;
+
+        }

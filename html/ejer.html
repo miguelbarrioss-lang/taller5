@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio 1</title>
+    <link rel="stylesheet" href="../css/estilos.css">
+    <script src="../js/utilidad.js"></script>
+</head>
+
+<body>
+    <script>
+        var h2 = crearElementoTexto('h2', 'Horario del Evento (3 Días)');
+        h2.classList.add('titulo');
+        adicionarElementoABody(h2);
+
+        var tabla = crearElemento('table');
+        tabla.classList.add('tabla1');
+        tabla.setAttribute('border', '1');
+
+        tabla.appendChild(crearFila(
+            crearEncabezado('Dia'),
+            crearEncabezado('8:00 - 9:00'),
+            crearEncabezado('9:00 - 10:00'),
+            crearEncabezado('10:00 - 11:00'),
+            crearEncabezado('11:00 - 12:00'),
+            crearEncabezado('12:00 - 13:00'),
+            crearEncabezado('13:00 - 14:00'),
+            crearEncabezado('14:00 - 15:00')
+        ));
+
+        tabla.appendChild(crearFila(
+            crearEncabezado('Lunes',              1, 2),
+            crearCelda('Sesion de Apertura', 2),
+            crearCelda('Descanso'),
+            crearCelda('Charla Tecnica A',   2),
+            crearCelda('Almuerzo',           1, 2),
+            crearCelda('Taller Practico')
+        ));
+
+        tabla.appendChild(crearFila(
+            crearCelda('Panel de Discusion', 2),
+            crearCelda('Networking'),
+            crearCelda('Charla Tecnica B',   2),
+            crearCelda('')
+        ));
+
+        tabla.appendChild(crearFila(
+            crearEncabezado('Martes',           1, 3),
+            crearCelda('Registro'),
+            crearCelda('Keynote',          2),
+            crearCelda('Descanso'),
+            crearCelda('Charla Tecnica C', 2),
+            crearCelda('Mesa Redonda')
+        ));
+
+        tabla.appendChild(crearFila(
+            crearCelda('Taller Avanzado',   2),
+            crearCelda('Networking',        1, 2),
+            crearCelda('Charla Tecnica D',  2, 2),
+            crearCelda('Exhibicion',        2, 2)
+        ));
+
+        tabla.appendChild(crearFila(
+            crearCelda('Charla Tecnica E', 2)
+        ));
+
+        tabla.appendChild(crearFila(
+            crearEncabezado('Miercoles',            1, 3),
+            crearCelda('Desayuno de Negocios', 2, 3),
+            crearCelda('Descanso'),
+            crearCelda('Charla Tecnica F',     2),
+            crearCelda('Almuerzo',             1, 3),
+            crearCelda('Conferencia de Cierre')
+        ));
+
+        tabla.appendChild(crearFila(
+            crearCelda('Panel de Discusion'),
+            crearCelda('Taller Final', 2),
+            crearCelda('Networking')
+        ));
+
+        tabla.appendChild(crearFila(
+            crearCelda('Entrega de Premios'),
+            crearCelda('', 2),
+            crearCelda('')
+        ));
+
+        adicionarElementoABody(tabla);
+    </script>
+
+<a href="../index.html">Volver al Inicio
+
+</a>
+</body>
+
+</html>

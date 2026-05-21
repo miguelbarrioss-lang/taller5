@@ -1,0 +1,27 @@
+.tabla1{
+    width: 100%;
+    border: Black ; 
+}
+
+td, th {
+    height: 30px;
+}
+
+h2, h1, h3{
+    text-align: center;
+}
+
+img {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+}
+
+li, dd {
+    text-align: left;
+}
+
+div {
+    width: 100%;
+}
+

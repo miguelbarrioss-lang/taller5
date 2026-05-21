@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="../css/estilos.css">
+    <script src="../js/utilidad.js"></script>
+    <script src="../js/utilidad2.js"></script>
+
+</head>
+<body>
+    <script>
+        var productos = [
+            {
+                nombre: 'Smartphone X',
+                imagen: '../recursos/cell.jpeg',
+                descripcion: 'El Smartphone X es un dispositivo de gama alta que ofrece lo ultimo en tecnologia movil.',
+                detalles: [
+                    'Procesador de ultima generacion',
+                    'Pantalla OLED de 6.5 pulgadas',
+                    'Batería de larga duración'
+                ],
+                caracteristicas: [
+                    'Cámara de 108 MP',
+                    'Reconocimiento facial',
+                    'Resistencia al agua y al polvo'
+                ],
+                especificaciones: [
+                    { label: 'RAM', valor: '8 GB'       },
+                    { label: 'Almacenamiento', valor: '256 GB'     },
+                    { label: 'SO',valor: 'Android 11' }
+                ]
+            },
+            {
+                nombre: 'Laptop Pro',
+                imagen: '../recursos/lap.jpeg',
+                descripcion: 'La Laptop Pro es perfecta para profesionales que necesitan un equipo potente y portatil.',
+                detalles: [
+                    'Procesador Intel Core i7',
+                    '16 GB de RAM',
+                    'SSD de 512 GB'
+                ],
+                caracteristicas: [
+                    'Pantalla 4K UHD',
+                    'Teclado retroiluminado',
+                    'Bateria de 10 horas'
+                ],
+                especificaciones: [
+                    { label: 'SSD', valor: '512 GB'   },
+                    { label: 'Peso', valor: '1,5 KG'   },
+                    { label: 'Duración de la Bateria', valor: '10 Horas' }
+                ]
+            },
+            {
+                nombre: 'Tablet Z',
+                imagen: '../recursos/tab.jpeg',
+                descripcion: 'La Tablet Z es ideal para entretenimiento y productividad en movimiento.',
+                detalles: [
+                    'Pantalla de 10 pulgadas',
+                    '4 GB de RAM',
+                    'Almacenamiento de 64 GB'
+                ],
+                caracteristicas: [
+                    'Compatible con stylus',
+                    'Bateria de 12 horas',
+                    'Conectividad LTE'
+                ],
+                especificaciones: [
+                    { label: 'RAM', valor: '4 GB'      },
+                    { label: 'Peso',valor: '500 G'     },
+                    { label: 'Conectividad', valor: 'LTE, WiFi' }
+                ]
+            }
+        ];
+
+        var h1 = crearElementoTexto('h1', 'Productos y especificaciones');
+        adicionarElementoABody(h1);
+
+        // Tabla
+        var tabla = crearElemento('table');
+        tabla.className = 'tabla1';
+        tabla.setAttribute('border', '1');
+
+        var filaHeader = crearFila(
+            crearEncabezado('Producto'),
+            crearEncabezado('Imagen'),
+            crearEncabezado('Descripción'),
+            crearEncabezado('Caracteristicas'),
+            crearEncabezado('Especificaciónes')
+        );
+        tabla.appendChild(filaHeader);
+
+        productos.forEach(function(prod) {
+
+            var thNombre = crearEncabezado(prod.nombre);
+
+            var tdImagen = crearCelda();
+            tdImagen.appendChild(crearElementoImagen(prod.imagen, ''));
+
+            var tdDesc = crearCelda();
+            var dd = crearElementoTexto('dd', prod.descripcion);
+            var ul = crearLista('ul', prod.detalles);  
+            tdDesc.appendChild(dd);
+
+            var tdCaract = crearCelda();
+            tdCaract.appendChild(crearLista('ol', prod.caracteristicas));  
+
+            var tdEspec = crearCelda();
+            prod.especificaciones.forEach(function(espec) {
+                tdEspec.appendChild(crearDefinicion(espec.label, espec.valor)); 
+            });
+
+            
+            var fila = crearFila(thNombre, tdImagen, tdDesc, tdCaract, tdEspec);
+            tabla.appendChild(fila);
+        });
+
+        adicionarElementoABody(tabla);
+
+
+        var link = crearEnlace('../index.html', 'Volver al Inicio');
+        adicionarElementoABody(link);
+
+    </script>
+</body>
+</html>
